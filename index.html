@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reinforcement Schedules Simulator</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Reinforcement Schedules Simulator</h1>
+            <p class="subtitle">Interactive demonstration tool for behavioral psychology</p>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls">
+            <div class="schedule-selection">
+                <h2>Schedule Type</h2>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="FR" checked>
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Fixed Ratio (FR)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="VR">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Variable Ratio (VR)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="FI">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Fixed Interval (FI)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="VI">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Variable Interval (VI)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="rate-adjustment">
+                <h2>Rate/Frequency</h2>
+                <div class="slider-container">
+                    <label for="rate-slider" class="slider-label">Value: <span id="rate-value">5</span></label>
+                    <input type="range" id="rate-slider" min="1" max="20" value="5" class="slider">
+                    <div class="slider-marks">
+                        <span>1</span>
+                        <span>10</span>
+                        <span>20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-buttons">
+                <button id="reset-btn" class="btn btn-secondary">Reset</button>
+            </div>
+        </section>
+
+        <!-- Simulation Area -->
+        <section class="simulation">
+            <div class="simulation-display">
+                <div id="fireworks-area" class="fireworks-container"></div>
+                <div class="response-area">
+                    <button id="response-btn" class="btn btn-primary btn-large">Response</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results/Statistics Display -->
+        <section class="results">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>Responses</h3>
+                    <span id="response-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <h3>Reinforcements</h3>
+                    <span id="reinforcement-count" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <h3>Current Status</h3>
+                    <span id="current-status" class="stat-value">Ready</span>
+                </div>
+                <div class="stat-item">
+                    <h3>Time Elapsed</h3>
+                    <span id="time-elapsed" class="stat-value">0s</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="scripts/schedules.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
