@@ -32,7 +32,9 @@ Create an interactive educational tool to be used as part of a lesson on the fou
   - Variable Ratio (VR) 
   - Fixed Interval (FI)
   - Variable Interval (VI)
-- Slider for frequency/rate adjustment
+- Slider for frequency/rate adjustment with units that change based on schedule type:
+  - Ratio schedules (FR/VR): "responses" 
+  - Interval schedules (FI/VI): "seconds"
 - Brief labels for each schedule type
 
 ### 2. Interactive Simulation
@@ -42,12 +44,20 @@ Create an interactive educational tool to be used as part of a lesson on the fou
 - Counter displaying total responses and reinforcements
 - Timer for interval-based schedules
 
-### 3. Educational Content
+### 3. Cumulative Response Graph
+- Real-time graph showing cumulative responses over time
+- X-axis: Time elapsed (in seconds)
+- Y-axis: Cumulative number of responses
+- Visual markers highlighting when reinforcements occurred
+- Graph updates dynamically as student responds
+- Clear visual representation of response patterns for each schedule type
+
+### 4. Educational Content
 - Brief labels for each schedule type
 - Visual indicators showing pattern differences
 - Reset functionality to try different schedules
 
-### 4. Visual Design
+### 5. Visual Design
 - Clean, educational interface
 - Color-coded schedule types
 - Responsive design for mobile/tablet use
@@ -84,11 +94,13 @@ Create an interactive educational tool to be used as part of a lesson on the fou
    - Current schedule status
    - Time elapsed (for interval schedules)
 
-### Phase 4: Visual Feedback
+### Phase 4: Visual Feedback & Graph
 1. Implement 3-second fireworks animation for reinforcement delivery
-2. Create visual patterns showing response differences
-3. Implement color coding for different schedule types
-4. Add button state management (disable during reinforcement)
+2. Create cumulative response graph with Canvas API
+3. Add reinforcement markers to graph
+4. Implement color coding for different schedule types
+5. Add button state management (disable during reinforcement)
+6. Update slider units based on schedule type
 
 ### Phase 5: Educational Enhancements
 1. Add brief labels for each schedule type

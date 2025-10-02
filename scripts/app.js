@@ -4,6 +4,7 @@ class ReinforcementApp {
     constructor() {
         this.scheduleManager = new ScheduleManager();
         this.uiManager = new UIManager();
+        this.graph = new ResponseGraph('response-graph');
         this.updateInterval = null;
         
         this.initialize();
@@ -21,6 +22,10 @@ class ReinforcementApp {
         const initialRate = this.uiManager.getSelectedRate();
         this.scheduleManager.setSchedule(initialSchedule, initialRate);
         
+        // Set initial units and graph color
+        this.uiManager.updateRateUnits(initialSchedule);
+        this.graph.setScheduleType(initialSchedule);
+        
         // Start update loop
         this.startUpdateLoop();
         
@@ -30,6 +35,8 @@ class ReinforcementApp {
     handleScheduleChange(type) {
         const rate = this.uiManager.getSelectedRate();
         this.scheduleManager.setSchedule(type, rate);
+        this.graph.setScheduleType(type);
+        this.graph.reset();
         this.updateDisplay();
         console.log(`Schedule changed to: ${type}-${rate}`);
     }
@@ -37,16 +44,24 @@ class ReinforcementApp {
     handleRateChange(rate) {
         const type = this.uiManager.getSelectedSchedule();
         this.scheduleManager.setSchedule(type, rate);
+        this.graph.reset();
         this.updateDisplay();
         console.log(`Rate changed to: ${rate}`);
     }
 
     async handleResponse() {
         const shouldReinforce = this.scheduleManager.handleResponse();
+        const elapsedTime = this.scheduleManager.getElapsedTime();
+        
+        // Add response to graph
+        this.graph.addResponse(elapsedTime, this.scheduleManager.responseCount, shouldReinforce);
         
         if (shouldReinforce) {
             console.log('Reinforcement delivered!');
             await this.uiManager.playFireworksAnimation();
+        } else {
+            // Pause after every response, even non-reinforced ones
+            this.uiManager.pauseAfterResponse();
         }
         
         this.updateDisplay();
@@ -56,6 +71,7 @@ class ReinforcementApp {
     handleReset() {
         this.scheduleManager.reset();
         this.uiManager.resetDisplay();
+        this.graph.reset();
         this.updateDisplay();
         console.log('Simulation reset');
     }

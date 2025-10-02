@@ -10,12 +10,21 @@ class ScheduleManager {
         this.nextReinforcementTarget = 0;
         this.intervalTimer = null;
         this.lastReinforcementTime = null;
+        
+        // Mean reversion tracking for variable schedules
+        this.totalResponsesForVR = 0;
+        this.totalIntervalsForVI = 0;
+        this.responsesSinceLastVRReinforcement = 0;
+        this.timeSinceLastVIReinforcement = 0;
+        
+        // Track interval timing for status display
+        this.intervalStartTime = null;
+        this.intervalDuration = 0;
     }
 
     setSchedule(type, rate) {
         this.currentSchedule = { type, rate };
         this.reset();
-        this.calculateNextTarget();
     }
 
     reset() {
@@ -24,6 +33,16 @@ class ScheduleManager {
         this.startTime = Date.now();
         this.isActive = true;
         this.lastReinforcementTime = Date.now();
+        
+        // Reset mean reversion tracking
+        this.totalResponsesForVR = 0;
+        this.totalIntervalsForVI = 0;
+        this.responsesSinceLastVRReinforcement = 0;
+        this.timeSinceLastVIReinforcement = Date.now();
+        
+        // Reset interval timing
+        this.intervalStartTime = null;
+        this.intervalDuration = 0;
         
         if (this.intervalTimer) {
             clearTimeout(this.intervalTimer);
@@ -43,24 +62,82 @@ class ScheduleManager {
                 this.nextReinforcementTarget = this.responseCount + rate;
                 break;
                 
-            case 'VR': // Variable Ratio
-                // Random distribution around the target rate (±50%)
-                const minResponses = Math.max(1, Math.floor(rate * 0.5));
-                const maxResponses = Math.floor(rate * 1.5);
-                const randomResponses = Math.floor(Math.random() * (maxResponses - minResponses + 1)) + minResponses;
-                this.nextReinforcementTarget = this.responseCount + randomResponses;
+            case 'VR': // Variable Ratio with mean reversion
+                let targetResponses;
+                
+                if (this.reinforcementCount === 0) {
+                    // First reinforcement - use normal random distribution
+                    const minResponses = Math.max(1, Math.floor(rate * 0.5));
+                    const maxResponses = Math.floor(rate * 1.5);
+                    targetResponses = Math.floor(Math.random() * (maxResponses - minResponses + 1)) + minResponses;
+                } else {
+                    // Mean reversion: adjust based on cumulative average
+                    const currentAverage = this.totalResponsesForVR / this.reinforcementCount;
+                    const deviation = currentAverage - rate;
+                    
+                    // Base random range
+                    const baseMin = Math.max(1, Math.floor(rate * 0.5));
+                    const baseMax = Math.floor(rate * 1.5);
+                    
+                    // Adjust range to counter deviation
+                    let adjustedMin, adjustedMax;
+                    if (deviation > 0) {
+                        // Average is too high, bias toward lower values
+                        adjustedMin = baseMin;
+                        adjustedMax = Math.max(baseMin + 1, Math.floor(rate * 1.2));
+                    } else {
+                        // Average is too low, bias toward higher values
+                        adjustedMin = Math.max(1, Math.floor(rate * 0.8));
+                        adjustedMax = baseMax;
+                    }
+                    
+                    targetResponses = Math.floor(Math.random() * (adjustedMax - adjustedMin + 1)) + adjustedMin;
+                }
+                
+                this.nextReinforcementTarget = this.responseCount + targetResponses;
+                this.responsesSinceLastVRReinforcement = 0;
                 break;
                 
             case 'FI': // Fixed Interval
-                this.startIntervalTimer(rate * 1000); // Convert to milliseconds
+                this.intervalDuration = rate * 1000; // Store duration in milliseconds
+                this.startIntervalTimer(this.intervalDuration);
                 break;
                 
-            case 'VI': // Variable Interval
-                // Random distribution around the target interval (±50%)
-                const minInterval = Math.max(1, rate * 0.5);
-                const maxInterval = rate * 1.5;
-                const randomInterval = (Math.random() * (maxInterval - minInterval)) + minInterval;
-                this.startIntervalTimer(randomInterval * 1000); // Convert to milliseconds
+            case 'VI': // Variable Interval with mean reversion
+                let targetInterval;
+                
+                if (this.reinforcementCount === 0) {
+                    // First reinforcement - use normal random distribution
+                    const minInterval = Math.max(1, rate * 0.5);
+                    const maxInterval = rate * 1.5;
+                    targetInterval = (Math.random() * (maxInterval - minInterval)) + minInterval;
+                } else {
+                    // Mean reversion: adjust based on cumulative average
+                    const currentAverage = this.totalIntervalsForVI / this.reinforcementCount;
+                    const deviation = currentAverage - rate;
+                    
+                    // Base random range
+                    const baseMin = Math.max(1, rate * 0.5);
+                    const baseMax = rate * 1.5;
+                    
+                    // Adjust range to counter deviation
+                    let adjustedMin, adjustedMax;
+                    if (deviation > 0) {
+                        // Average is too high, bias toward shorter intervals
+                        adjustedMin = baseMin;
+                        adjustedMax = Math.max(baseMin + 0.5, rate * 1.2);
+                    } else {
+                        // Average is too low, bias toward longer intervals
+                        adjustedMin = Math.max(1, rate * 0.8);
+                        adjustedMax = baseMax;
+                    }
+                    
+                    targetInterval = (Math.random() * (adjustedMax - adjustedMin)) + adjustedMin;
+                }
+                
+                this.intervalDuration = targetInterval * 1000; // Store duration in milliseconds
+                this.startIntervalTimer(this.intervalDuration);
+                this.timeSinceLastVIReinforcement = Date.now();
                 break;
         }
     }
@@ -69,6 +146,8 @@ class ScheduleManager {
         if (this.intervalTimer) {
             clearTimeout(this.intervalTimer);
         }
+        
+        this.intervalStartTime = Date.now();
         
         this.intervalTimer = setTimeout(() => {
             this.intervalTimer = null;
@@ -81,6 +160,11 @@ class ScheduleManager {
 
         this.responseCount++;
         const { type } = this.currentSchedule;
+
+        // Update tracking for variable schedules
+        if (type === 'VR') {
+            this.responsesSinceLastVRReinforcement++;
+        }
 
         let shouldReinforce = false;
 
@@ -110,6 +194,16 @@ class ScheduleManager {
     }
 
     deliverReinforcement() {
+        const { type } = this.currentSchedule;
+        
+        // Update mean reversion tracking before calculating next target
+        if (type === 'VR') {
+            this.totalResponsesForVR += this.responsesSinceLastVRReinforcement;
+        } else if (type === 'VI') {
+            const intervalDuration = (Date.now() - this.timeSinceLastVIReinforcement) / 1000;
+            this.totalIntervalsForVI += intervalDuration;
+        }
+        
         this.reinforcementCount++;
         this.lastReinforcementTime = Date.now();
         this.calculateNextTarget();
@@ -131,20 +225,25 @@ class ScheduleManager {
                 return `FR-${rate}: ${responsesNeeded} responses needed`;
                 
             case 'VR':
-                return `VR-${rate}: Variable responses needed`;
+                const vrResponsesNeeded = this.nextReinforcementTarget - this.responseCount;
+                return `VR-${rate}: ${vrResponsesNeeded} responses needed`;
                 
             case 'FI':
                 if (this.intervalTimer === null) {
                     return `FI-${rate}s: Ready for reinforcement`;
                 } else {
-                    return `FI-${rate}s: Interval in progress`;
+                    const elapsed = Date.now() - this.intervalStartTime;
+                    const remaining = Math.max(0, Math.ceil((this.intervalDuration - elapsed) / 1000));
+                    return `FI-${rate}s: ${remaining}s until ready`;
                 }
                 
             case 'VI':
                 if (this.intervalTimer === null) {
                     return `VI-${rate}s: Ready for reinforcement`;
                 } else {
-                    return `VI-${rate}s: Interval in progress`;
+                    const elapsed = Date.now() - this.intervalStartTime;
+                    const remaining = Math.max(0, Math.ceil((this.intervalDuration - elapsed) / 1000));
+                    return `VI-${rate}s: ${remaining}s until ready`;
                 }
                 
             default:

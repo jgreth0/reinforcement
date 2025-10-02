@@ -15,8 +15,17 @@
         gap: 20px;
     }
     
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+    
     .control-buttons {
         grid-column: span 1;
+    }
+    
+    .simulation-graph-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
     
     .stats-grid {
@@ -66,7 +75,25 @@
         padding: 15px;
     }
     
+    .simulation-graph-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+    
     .simulation-display {
+        height: 200px;
+    }
+    
+    .graph-container {
+        padding: 15px;
+    }
+    
+    #response-graph {
+        width: 100%;
+        max-width: 400px;
         height: 200px;
     }
     

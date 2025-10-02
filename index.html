@@ -46,7 +46,9 @@
             <div class="rate-adjustment">
                 <h2>Rate/Frequency</h2>
                 <div class="slider-container">
-                    <label for="rate-slider" class="slider-label">Value: <span id="rate-value">5</span></label>
+                    <label for="rate-slider" class="slider-label">
+                        <span id="rate-value">5</span> <span id="rate-units">responses</span>
+                    </label>
                     <input type="range" id="rate-slider" min="1" max="20" value="5" class="slider">
                     <div class="slider-marks">
                         <span>1</span>
@@ -61,12 +63,29 @@
             </div>
         </section>
 
-        <!-- Simulation Area -->
-        <section class="simulation">
-            <div class="simulation-display">
-                <div id="fireworks-area" class="fireworks-container"></div>
-                <div class="response-area">
-                    <button id="response-btn" class="btn btn-primary btn-large">Response</button>
+        <!-- Simulation and Graph Area -->
+        <section class="simulation-graph-container">
+            <!-- Simulation Area -->
+            <div class="simulation">
+                <div class="simulation-display">
+                    <div id="fireworks-area" class="fireworks-container"></div>
+                    <div class="response-area">
+                        <button id="response-btn" class="btn btn-primary btn-large">Response</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cumulative Response Graph -->
+            <div class="graph-section">
+                <div class="graph-container">
+                    <h2>Cumulative Response Record</h2>
+                    <div class="graph-box">
+                        <canvas id="response-graph" width="600" height="300"></canvas>
+                        <div class="graph-axes">
+                            <div class="y-axis-label">Cumulative Responses</div>
+                            <div class="x-axis-label">Time (seconds)</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -96,6 +115,7 @@
 
     <!-- JavaScript Files -->
     <script src="scripts/schedules.js"></script>
+    <script src="scripts/graph.js"></script>
     <script src="scripts/ui.js"></script>
     <script src="scripts/app.js"></script>
 </body>

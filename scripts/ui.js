@@ -1,5 +1,11 @@
 // UI Management Module
 
+// Configuration Constants
+const UI_CONSTANTS = {
+    REINFORCEMENT_ANIMATION_DURATION: 1000, // milliseconds (2 seconds)
+    RESPONSE_PAUSE_DURATION: 1000 // milliseconds (2 seconds) - pause after every response
+};
+
 class UIManager {
     constructor() {
         this.elements = {};
@@ -13,6 +19,7 @@ class UIManager {
         this.elements.scheduleRadios = document.querySelectorAll('input[name="schedule"]');
         this.elements.rateSlider = document.getElementById('rate-slider');
         this.elements.rateValue = document.getElementById('rate-value');
+        this.elements.rateUnits = document.getElementById('rate-units');
         this.elements.resetBtn = document.getElementById('reset-btn');
         this.elements.responseBtn = document.getElementById('response-btn');
 
@@ -28,6 +35,7 @@ class UIManager {
         // Schedule selection
         this.elements.scheduleRadios.forEach(radio => {
             radio.addEventListener('change', () => {
+                this.updateRateUnits(radio.value);
                 if (this.onScheduleChange) {
                     this.onScheduleChange(radio.value);
                 }
@@ -45,7 +53,7 @@ class UIManager {
 
         // Response button
         this.elements.responseBtn.addEventListener('click', () => {
-            if (!this.isReinforcementActive && this.onResponse) {
+            if (!this.isReinforcementActive && !this.elements.responseBtn.disabled && this.onResponse) {
                 this.onResponse();
             }
         });
@@ -67,67 +75,73 @@ class UIManager {
 
     async playFireworksAnimation() {
         if (this.isReinforcementActive) return;
-        
+
         this.isReinforcementActive = true;
         this.elements.responseBtn.disabled = true;
-        
+
         // Clear any existing fireworks
         this.elements.fireworksArea.innerHTML = '';
-        
+
         // Create multiple fireworks
         const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6c5ce7', '#a29bfe'];
         const numFireworks = 8;
-        
+
         for (let i = 0; i < numFireworks; i++) {
             setTimeout(() => {
                 this.createFirework(colors[i % colors.length]);
             }, i * 200);
         }
-        
-        // Re-enable button after 3 seconds
+
+        // Re-enable button after animation duration
         setTimeout(() => {
             this.isReinforcementActive = false;
             this.elements.responseBtn.disabled = false;
             this.elements.fireworksArea.innerHTML = '';
-        }, 3000);
+        }, UI_CONSTANTS.REINFORCEMENT_ANIMATION_DURATION);
     }
 
     createFirework(color) {
         const container = this.elements.fireworksArea;
-        const rect = container.getBoundingClientRect();
-        
-        // Random position within the container
-        const x = Math.random() * rect.width;
-        const y = Math.random() * rect.height;
-        
+        const containerRect = container.getBoundingClientRect();
+
+        // Random position within the container (with some padding)
+        const centerX = 50 + Math.random() * (containerRect.width - 100);
+        const centerY = 50 + Math.random() * (containerRect.height - 100);
+
         // Create multiple particles for each firework
-        const numParticles = 12;
-        
+        const numParticles = 15;
+
         for (let i = 0; i < numParticles; i++) {
             const particle = document.createElement('div');
             particle.className = 'firework';
             particle.style.backgroundColor = color;
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            
+            particle.style.boxShadow = `0 0 6px ${color}`;
+
             // Random direction for particle spread
-            const angle = (i / numParticles) * 2 * Math.PI;
-            const distance = 30 + Math.random() * 40;
-            const finalX = x + Math.cos(angle) * distance;
-            const finalY = y + Math.sin(angle) * distance;
-            
-            // Set CSS custom properties for animation
-            particle.style.setProperty('--final-x', finalX + 'px');
-            particle.style.setProperty('--final-y', finalY + 'px');
-            
+            const angle = (i / numParticles) * 2 * Math.PI + (Math.random() - 0.5) * 0.5;
+            const distance = 25 + Math.random() * 35;
+            const finalX = centerX + Math.cos(angle) * distance;
+            const finalY = centerY + Math.sin(angle) * distance;
+
+            // Position particles at center initially
+            particle.style.left = centerX + 'px';
+            particle.style.top = centerY + 'px';
+
             container.appendChild(particle);
-            
+
+            // Animate particle to final position
+            setTimeout(() => {
+                particle.style.transition = `all ${UI_CONSTANTS.REINFORCEMENT_ANIMATION_DURATION * 0.8}ms ease-out`;
+                particle.style.left = finalX + 'px';
+                particle.style.top = finalY + 'px';
+            }, 10);
+
             // Remove particle after animation
             setTimeout(() => {
                 if (particle.parentNode) {
                     particle.parentNode.removeChild(particle);
                 }
-            }, 3000);
+            }, UI_CONSTANTS.REINFORCEMENT_ANIMATION_DURATION);
         }
     }
 
@@ -140,6 +154,27 @@ class UIManager {
         return parseInt(this.elements.rateSlider.value);
     }
 
+    updateRateUnits(scheduleType) {
+        if (scheduleType === 'FR' || scheduleType === 'VR') {
+            this.elements.rateUnits.textContent = 'responses';
+        } else if (scheduleType === 'FI' || scheduleType === 'VI') {
+            this.elements.rateUnits.textContent = 'seconds';
+        }
+
+        // Update body class for dynamic styling
+        document.body.className = document.body.className.replace(/schedule-\w+/g, '');
+        document.body.classList.add(`schedule-${scheduleType}`);
+    }
+
+    pauseAfterResponse() {
+        this.elements.responseBtn.disabled = true;
+        setTimeout(() => {
+            if (!this.isReinforcementActive) {
+                this.elements.responseBtn.disabled = false;
+            }
+        }, UI_CONSTANTS.RESPONSE_PAUSE_DURATION);
+    }
+
     resetDisplay() {
         this.elements.responseCount.textContent = '0';
         this.elements.reinforcementCount.textContent = '0';
@@ -148,6 +183,10 @@ class UIManager {
         this.elements.fireworksArea.innerHTML = '';
         this.isReinforcementActive = false;
         this.elements.responseBtn.disabled = false;
+
+        // Reset units to default
+        const selectedSchedule = this.getSelectedSchedule();
+        this.updateRateUnits(selectedSchedule);
     }
 
     // Event handler setters
