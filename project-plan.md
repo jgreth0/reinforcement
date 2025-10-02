@@ -1,7 +1,7 @@
 # Reinforcement Schedules Teaching Website - Project Plan
 
 ## Overview
-Create an interactive educational website to teach students about the four types of reinforcement schedules in behavioral psychology: Fixed Ratio (FR), Variable Ratio (VR), Fixed Interval (FI), and Variable Interval (VI).
+Create an interactive educational tool to be used as part of a lesson on the four types of reinforcement schedules in behavioral psychology: Fixed Ratio (FR), Variable Ratio (VR), Fixed Interval (FI), and Variable Interval (VI). This is a teaching aid for instructors, not a standalone course module.
 
 ## Tech Stack
 - **HTML5** - Structure and content
@@ -27,31 +27,29 @@ Create an interactive educational website to teach students about the four types
 ## Core Features
 
 ### 1. Schedule Selection Interface
-- Radio buttons or dropdown to select schedule type:
+- Radio buttons to select schedule type:
   - Fixed Ratio (FR)
   - Variable Ratio (VR) 
   - Fixed Interval (FI)
   - Variable Interval (VI)
-- Frequency/rate adjustment controls (slider or input)
-- Clear explanations of each schedule type
+- Slider for frequency/rate adjustment
+- Brief labels for each schedule type
 
 ### 2. Interactive Simulation
-- Visual representation of reinforcement delivery
-- "Response" button for student to click
+- 3-second fireworks animation for reinforcement delivery
+- "Response" button for student to click (disabled during reinforcement animation)
 - Real-time feedback showing when reinforcement occurs
 - Counter displaying total responses and reinforcements
 - Timer for interval-based schedules
 
 ### 3. Educational Content
-- Brief explanation of each schedule type
-- Examples of real-world applications
+- Brief labels for each schedule type
 - Visual indicators showing pattern differences
 - Reset functionality to try different schedules
 
 ### 4. Visual Design
 - Clean, educational interface
 - Color-coded schedule types
-- Progress indicators
 - Responsive design for mobile/tablet use
 
 ## Implementation Plan
@@ -76,9 +74,9 @@ Create an interactive educational website to teach students about the four types
 
 ### Phase 3: User Interface
 1. Create interactive controls:
-   - Schedule type selector
-   - Frequency adjustment (1-20 range suggested)
-   - Response button
+   - Radio buttons for schedule type selection
+   - Slider for frequency adjustment (1-20 range suggested)
+   - Response button (disabled during 3-second reinforcement animation)
    - Reset button
 2. Add real-time display updates:
    - Response counter
@@ -87,16 +85,15 @@ Create an interactive educational website to teach students about the four types
    - Time elapsed (for interval schedules)
 
 ### Phase 4: Visual Feedback
-1. Add visual reinforcement indicators
-2. Create charts/graphs showing response patterns
+1. Implement 3-second fireworks animation for reinforcement delivery
+2. Create visual patterns showing response differences
 3. Implement color coding for different schedule types
-4. Add animations for reinforcement delivery
+4. Add button state management (disable during reinforcement)
 
 ### Phase 5: Educational Enhancements
-1. Add explanatory text for each schedule
-2. Include real-world examples
-3. Add comparison mode to show multiple schedules
-4. Create help/tutorial section
+1. Add brief labels for each schedule type
+2. Create visual pattern indicators
+3. Optimize for classroom demonstration use
 
 ### Phase 6: Polish & Testing
 1. Responsive design optimization
@@ -127,10 +124,10 @@ Create an interactive educational website to teach students about the four types
 - Use random distribution around target interval
 
 ## Success Metrics
-- Students can clearly distinguish between schedule types
+- Students can clearly distinguish between schedule types during lessons
 - Interactive simulation demonstrates realistic patterns
 - Website works across different devices and browsers
-- Educational content is clear and engaging
+- Tool integrates seamlessly into classroom instruction
 
 ## Future Enhancements (Optional)
 - Data export functionality
