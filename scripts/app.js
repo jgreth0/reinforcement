@@ -1,3 +1,17 @@
+// Copyright 2025 John Greth <https://github.com/jgreth0>
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 // Main Application Module
 
 class ReinforcementApp {
@@ -6,7 +20,7 @@ class ReinforcementApp {
         this.uiManager = new UIManager();
         this.graph = new ResponseGraph('response-graph');
         this.updateInterval = null;
-        
+
         this.initialize();
     }
 
@@ -16,19 +30,19 @@ class ReinforcementApp {
         this.uiManager.setOnRateChange((rate) => this.handleRateChange(rate));
         this.uiManager.setOnResponse(() => this.handleResponse());
         this.uiManager.setOnReset(() => this.handleReset());
-        
+
         // Initialize with default values
         const initialSchedule = this.uiManager.getSelectedSchedule();
         const initialRate = this.uiManager.getSelectedRate();
         this.scheduleManager.setSchedule(initialSchedule, initialRate);
-        
+
         // Set initial units and graph color
         this.uiManager.updateRateUnits(initialSchedule);
         this.graph.setScheduleType(initialSchedule);
-        
+
         // Start update loop
         this.startUpdateLoop();
-        
+
         console.log('Reinforcement Schedules Simulator initialized');
     }
 
@@ -52,10 +66,10 @@ class ReinforcementApp {
     async handleResponse() {
         const shouldReinforce = this.scheduleManager.handleResponse();
         const elapsedTime = this.scheduleManager.getElapsedTime();
-        
+
         // Add response to graph
         this.graph.addResponse(elapsedTime, this.scheduleManager.responseCount, shouldReinforce);
-        
+
         if (shouldReinforce) {
             console.log('Reinforcement delivered!');
             await this.uiManager.playFireworksAnimation();
@@ -63,7 +77,7 @@ class ReinforcementApp {
             // Pause after every response, even non-reinforced ones
             this.uiManager.pauseAfterResponse();
         }
-        
+
         this.updateDisplay();
         console.log(`Response recorded. Total: ${this.scheduleManager.responseCount}`);
     }

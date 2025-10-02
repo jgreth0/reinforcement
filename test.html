@@ -1,3 +1,18 @@
+<!--
+  Copyright 2025 John Greth <https://github.com/jgreth0>
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,43 +21,43 @@
 <body>
     <h1>Testing Schedule Logic</h1>
     <div id="output"></div>
-    
+
     <script src="scripts/schedules.js"></script>
     <script>
         const output = document.getElementById('output');
-        
+
         function log(message) {
             output.innerHTML += message + '<br>';
         }
-        
+
         // Test Fixed Ratio (FR-5)
         log('=== Testing FR-5 ===');
         const fr = new ScheduleManager();
         fr.setSchedule('FR', 5);
-        
+
         for (let i = 1; i <= 15; i++) {
             const reinforced = fr.handleResponse();
             log(`Response ${i}: ${reinforced ? 'REINFORCED' : 'not reinforced'} (total: ${fr.responseCount}, target: ${fr.nextReinforcementTarget})`);
         }
-        
+
         // Test Variable Interval (VI-2)
         log('<br>=== Testing VI-2 ===');
         const vi = new ScheduleManager();
         vi.setSchedule('VI', 2);
-        
+
         // Simulate responses over time
         setTimeout(() => {
             log('Response after 1s: ' + (vi.handleResponse() ? 'REINFORCED' : 'not reinforced'));
         }, 1000);
-        
+
         setTimeout(() => {
             log('Response after 2s: ' + (vi.handleResponse() ? 'REINFORCED' : 'not reinforced'));
         }, 2000);
-        
+
         setTimeout(() => {
             log('Response after 3s: ' + (vi.handleResponse() ? 'REINFORCED' : 'not reinforced'));
         }, 3000);
-        
+
         log('Schedule logic test complete!');
     </script>
 </body>
