@@ -155,10 +155,20 @@ class UIManager {
     }
 
     updateRateUnits(scheduleType) {
-        if (scheduleType === 'FR' || scheduleType === 'VR') {
-            this.elements.rateUnits.textContent = 'responses';
-        } else if (scheduleType === 'FI' || scheduleType === 'VI') {
-            this.elements.rateUnits.textContent = 'seconds';
+        // Check if we're in mystery mode by looking for mystery-specific elements
+        const isMysteryMode = document.querySelector('.timer-display') !== null;
+        const isRevealed = document.querySelector('.mystery-revealed') !== null;
+
+        if (!isMysteryMode || isRevealed) {
+            // Normal mode or mystery mode after reveal
+            if (scheduleType === 'FR' || scheduleType === 'VR') {
+                this.elements.rateUnits.textContent = 'responses';
+            } else if (scheduleType === 'FI' || scheduleType === 'VI') {
+                this.elements.rateUnits.textContent = 'seconds';
+            }
+        } else {
+            // Mystery mode before reveal - keep units hidden
+            this.elements.rateUnits.textContent = '?'; // Default text that will be hidden
         }
 
         // Update body class for dynamic styling

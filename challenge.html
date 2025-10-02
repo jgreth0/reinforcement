@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge Mode</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/mystery.css">
+    <link rel="stylesheet" href="styles/challenge.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Challenge Mode</h1>
+            <p class="subtitle">Respond and determine the reinforcement schedule</p>
+            <div class="timer-display">
+                <span id="reveal-timer">Reveal in: <strong id="countdown">60</strong> seconds</span>
+            </div>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls">
+            <div class="schedule-selection mystery-hidden" id="schedule-section">
+                <h2>Schedule Type</h2>
+                <div class="mystery-overlay">
+                    <div class="mystery-text">?</div>
+                </div>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="FR" checked>
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Fixed Ratio (FR)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="VR">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Variable Ratio (VR)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="FI">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Fixed Interval (FI)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="schedule" value="VI">
+                        <span class="radio-custom"></span>
+                        <span class="radio-label">Variable Interval (VI)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="rate-adjustment">
+                <h2>Rate/Frequency</h2>
+                <div class="slider-container">
+                    <label for="rate-slider" class="slider-label">
+                        <span id="rate-value">5</span> <span id="rate-units" class="mystery-hidden">
+                            responses
+                            <div class="mystery-overlay">
+                                <div class="mystery-text">?</div>
+                            </div>
+                        </span>
+                    </label>
+                    <input type="range" id="rate-slider" min="1" max="20" value="5" class="slider" disabled>
+                    <div class="slider-marks">
+                        <span>1</span>
+                        <span>10</span>
+                        <span>20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-buttons">
+                <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                <a href="index.html" class="btn btn-tertiary">Full Control Mode</a>
+                <a href="mystery.html" class="btn btn-tertiary">Mystery Mode</a>
+            </div>
+        </section>
+
+        <!-- Simulation and Graph Area -->
+        <section class="simulation-graph-container">
+            <!-- Simulation Area -->
+            <div class="simulation">
+                <div class="simulation-display">
+                    <div id="fireworks-area" class="fireworks-container"></div>
+                    <div class="response-area">
+                        <button id="response-btn" class="btn btn-primary btn-large">Response</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cumulative Response Graph -->
+            <div class="graph-section mystery-hidden" id="graph-section">
+                <div class="graph-container">
+                    <h2>Cumulative Response Record</h2>
+                    <div class="graph-box">
+                        <canvas id="response-graph" width="600" height="300"></canvas>
+                        <div class="graph-axes">
+                            <div class="y-axis-label">Cumulative Responses</div>
+                            <div class="x-axis-label">Time (seconds)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mystery-overlay">
+                    <div class="mystery-text">?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results/Statistics Display -->
+        <section class="results">
+            <div class="stats-grid">
+                <div class="stat-item mystery-hidden" id="responses-section">
+                    <h3>Responses</h3>
+                    <span id="response-count" class="stat-value">0</span>
+                    <div class="mystery-overlay">
+                        <div class="mystery-text">?</div>
+                    </div>
+                </div>
+                <div class="stat-item mystery-hidden" id="reinforcements-section">
+                    <h3>Reinforcements</h3>
+                    <span id="reinforcement-count" class="stat-value">0</span>
+                    <div class="mystery-overlay">
+                        <div class="mystery-text">?</div>
+                    </div>
+                </div>
+                <div class="stat-item mystery-hidden" id="status-section">
+                    <h3>Current Status</h3>
+                    <span id="current-status" class="stat-value">Ready</span>
+                    <div class="mystery-overlay">
+                        <div class="mystery-text">?</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <h3>Time Elapsed</h3>
+                    <span id="time-elapsed" class="stat-value">0s</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="scripts/schedules.js"></script>
+    <script src="scripts/graph.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/challenge.js"></script>
+</body>
+</html>

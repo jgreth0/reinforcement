@@ -306,6 +306,18 @@ body {
     background-color: #7f8c8d;
 }
 
+.btn-tertiary {
+    background-color: #95a5a6;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.btn-tertiary:hover {
+    background-color: #7f8c8d;
+}
+
 .btn-large {
     padding: 20px 40px;
     font-size: 1.2rem;
