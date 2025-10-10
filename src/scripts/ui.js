@@ -16,7 +16,7 @@
 
 // Configuration Constants
 const UI_CONSTANTS = {
-    REINFORCEMENT_ANIMATION_DURATION: 1000, // milliseconds (2 seconds)
+    REINFORCEMENT_ANIMATION_DURATION: 500, // milliseconds (0.5 seconds)
     RESPONSE_PAUSE_DURATION: 1000 // milliseconds (2 seconds) - pause after every response
 };
 
@@ -99,19 +99,23 @@ class UIManager {
         // Create multiple fireworks
         const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6c5ce7', '#a29bfe'];
         const numFireworks = 8;
+        const delayBetweenFireworks = 50; // milliseconds between each firework
 
         for (let i = 0; i < numFireworks; i++) {
             setTimeout(() => {
                 this.createFirework(colors[i % colors.length]);
-            }, i * 200);
+            }, i * delayBetweenFireworks);
         }
+
+        // Calculate total duration: time for last firework to appear + animation duration
+        const totalDuration = (numFireworks - 1) * delayBetweenFireworks + UI_CONSTANTS.REINFORCEMENT_ANIMATION_DURATION;
 
         // Re-enable button after animation duration
         setTimeout(() => {
             this.isReinforcementActive = false;
             this.elements.responseBtn.disabled = false;
             this.elements.fireworksArea.innerHTML = '';
-        }, UI_CONSTANTS.REINFORCEMENT_ANIMATION_DURATION);
+        }, totalDuration);
     }
 
     createFirework(color) {

@@ -1,31 +1,38 @@
+<!--
+  Copyright 2025 John Greth <https://github.com/jgreth0>
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenge Mode</title>
+    <title>Reinforcement Schedules Simulator</title>
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/responsive.css">
-    <link rel="stylesheet" href="styles/mystery.css">
-    <link rel="stylesheet" href="styles/challenge.css">
 </head>
 <body>
     <div class="container">
         <!-- Header Section -->
         <header class="header">
-            <h1>Challenge Mode</h1>
-            <p class="subtitle">Respond and determine the reinforcement schedule</p>
-            <div class="timer-display">
-                <span id="reveal-timer">Reveal in: <strong id="countdown">60</strong> seconds</span>
-            </div>
+            <h1>Reinforcement Schedules Simulator</h1>
+            <p class="subtitle">Interactive demonstration of the four schedules of reinforcement</p>
         </header>
 
         <!-- Controls Section -->
         <section class="controls">
-            <div class="schedule-selection mystery-hidden" id="schedule-section">
-                <div class="mystery-overlay">
-                    <div class="mystery-text">?</div>
-                </div>
+            <div class="schedule-selection">
                 <fieldset>
                     <legend>Schedule Type</legend>
                     <div class="radio-group">
@@ -57,26 +64,21 @@
                 <h2>Rate/Frequency</h2>
                 <div class="slider-container">
                     <label for="rate-slider" class="slider-label">
-                        <span id="rate-value">5</span> <span id="rate-units" class="mystery-hidden">
-                            responses
-                            <div class="mystery-overlay">
-                                <div class="mystery-text">?</div>
-                            </div>
-                        </span>
+                        <span id="rate-value">5</span> <span id="rate-units">responses</span>
                     </label>
-                    <input type="range" id="rate-slider" min="1" max="20" value="5" class="slider" disabled>
+                    <input type="range" id="rate-slider" min="1" max="5" value="5" class="slider">
                     <div class="slider-marks">
                         <span>1</span>
-                        <span>10</span>
-                        <span>20</span>
+                        <span>3</span>
+                        <span>5</span>
                     </div>
                 </div>
             </div>
 
             <div class="control-buttons">
                 <button id="reset-btn" class="btn btn-secondary">Reset</button>
-                <a href="index.html" class="btn btn-tertiary">Full Control Mode</a>
                 <a href="mystery.html" class="btn btn-tertiary">Mystery Mode</a>
+                <a href="challenge.html" class="btn btn-tertiary">Challenge Mode</a>
             </div>
         </section>
 
@@ -93,7 +95,7 @@
             </div>
 
             <!-- Cumulative Response Graph -->
-            <div class="graph-section mystery-hidden" id="graph-section">
+            <div class="graph-section">
                 <div class="graph-container">
                     <h2>Cumulative Response Record</h2>
                     <div class="graph-box">
@@ -104,35 +106,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="mystery-overlay">
-                    <div class="mystery-text">?</div>
-                </div>
             </div>
         </section>
 
         <!-- Results/Statistics Display -->
         <section class="results">
             <div class="stats-grid">
-                <div class="stat-item mystery-hidden" id="responses-section">
+                <div class="stat-item">
                     <h3>Responses</h3>
                     <span id="response-count" class="stat-value">0</span>
-                    <div class="mystery-overlay">
-                        <div class="mystery-text">?</div>
-                    </div>
                 </div>
-                <div class="stat-item mystery-hidden" id="reinforcements-section">
+                <div class="stat-item">
                     <h3>Reinforcements</h3>
                     <span id="reinforcement-count" class="stat-value">0</span>
-                    <div class="mystery-overlay">
-                        <div class="mystery-text">?</div>
-                    </div>
                 </div>
-                <div class="stat-item mystery-hidden" id="status-section">
+                <div class="stat-item">
                     <h3>Current Status</h3>
                     <span id="current-status" class="stat-value">Ready</span>
-                    <div class="mystery-overlay">
-                        <div class="mystery-text">?</div>
-                    </div>
                 </div>
                 <div class="stat-item">
                     <h3>Time Elapsed</h3>
@@ -146,6 +136,6 @@
     <script src="scripts/schedules.js"></script>
     <script src="scripts/graph.js"></script>
     <script src="scripts/ui.js"></script>
-    <script src="scripts/challenge.js"></script>
+    <script src="scripts/app.js"></script>
 </body>
 </html>
