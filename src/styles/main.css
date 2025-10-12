@@ -391,7 +391,7 @@ body {
 
 .y-axis-label {
     position: absolute;
-    left: -10px;
+    left: -30px;
     top: 50%;
     transform: translateY(-50%) rotate(-90deg);
     font-size: 0.9rem;
@@ -402,7 +402,7 @@ body {
 
 .x-axis-label {
     position: absolute;
-    bottom: -10px;
+    bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 0.9rem;

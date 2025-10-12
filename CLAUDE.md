@@ -16,12 +16,7 @@ The application is built with vanilla JavaScript, HTML5, and CSS3. No build proc
 
 Since this is a static web application with no build process:
 
-1. **Local Development**: Open the HTML files directly in a browser, or use a simple HTTP server:
-   ```bash
-   cd src
-   python3 -m http.server 8000
-   # Then visit http://localhost:8000
-   ```
+1. **Local Development**: Open the HTML files directly in a browser.
 
 2. **Access Points**:
    - `src/index.html` - Full control mode (instructor can select schedule type and rate)
